@@ -1,0 +1,254 @@
+Spring Framework
+	- 다양한 기능을 제공하는 Open Source Framework (무료)
+	- Rod Johnson이 최초 제안
+	- Spring IoC(Inversion of Control)에서 Spring Framework으로 변환.
+	- 기능 : DI, AOP, ORM, JDBC, MVC 등 다양한 기능을 제공.
+	- Spring.io에서 개발툴 ( STS ) 및 Framework을 제공.
+	- 경량 Framework ( 빠르다 )
+		- application이 실행될때 필요한 객체만 로드되고, 필요 없는 객체는 지연로딩(Lazy Loading)되기 때문에 메모리르 절약할 수 있다.  
+	- Spring을 서비스하기 위해서 별도의 프로그램이 필요가 없다.
+	- 분산처리를 지원하지 않는다. ( web으로 해결할 수 있다. )
+
+Spring 구조
+	- Spring DI ( Core )
+		- 약결합을 구현
+		- 의존성 주입으로 객체간의 결합도를 낮추고, 응집도를 높일 수 있다.
+	- AOP( Aspect Oriented Programming )
+		- 횡단 관심사의 처리. ( 서로 단른 업무에서 공통 업무를 식별한 후 부니하여 구현하고, 필요한 곳에서 사용하게 만드는 것. )
+	- JDBC : Java의 JDBC를 Spring에서 단순화하여 사용성을 향상시키기위해 제공.
+	- ORM ( Object Relation Mapping ) : DB Framwork과 연동하기 위한 기능.
+	- JNDI : 이름으로 필요한 객체를 찿고, 사용하는 기술.  
+	- Web : Web Framework ( Apache Struts )과 연동하기 위한 모듈.
+	- MVC : MVC pattern을 편하게 사용하기 위해 제공하는 모듈.
+	- security : 보안 관련 모듈
+	- AI
+	
+Spring Legacy
+	- 모든 설정을 개발자가 수행.
+
+Spring Boot
+	- 대부분의 설정을 Spring Boot에서 대신 수행.
+	- 개발자는 설정보다 개발에 집중할 수 있다.
+	- 스프링 기반의 application을 더 빠르고 더 손쉽게 개발 할 수 있도록 도와주는 도구.
+	
+장점
+	- 간편한 설정.( Spring Legacy 보다 복잡한 설정이 줄고, 개발자는 업무로직 구현에 집중 할 수 있다. )
+	- 높은 생산성 ( 빠르고 쉽게 개발하고, 실행 할 수 있다. )
+	- 내장된 기능이 많다. ( 내장 서버, 보안 기능 등 다양한 기능이 내장되어 있다. )
+	- 자동화된 설정 ( 설정이 자동으로 처리되어 초기 개발 시간을 줄여준다. )  
+단점
+	- 복잡성 : 강력한 기능을 제공하나, 너무 많은 기능이 포함되어 있어 복잡하다.
+			( 옵션과 설정이 많아서 초보자가 이해하고 관리하기 어렵다. )
+	- 추가적인 리소스의 사용.( 내장서버와 다양한 라이브러리가 포함되어 있어 크기가 상대적으로 크다. )
+	- 프로그램의 시작시간이 길어질 수 있다. ( 소규모 프로젝튼에는 크게 영향을 주지 않는다. 
+										 대규모 프로젝트나 서버 리스환경에서는 도입을 고려해야 한다.)
+	- 지원되지 않는 기능을 사용하기가 어렵다. : 특정 DBMS와 연동이 X , 특정 프로토콜 지원 X
+		- custommizing 하여 사용할 수 있으나 매우 어렵다.
+	- 유연성이 부족 : 개발자가 원하는 설정을 직접 추가하거나 수정하기가 매우 어렵다.
+	
+	
+Spring MVC 구조와 동작.
+	Web browser -[1.요청]-> DospatcherServlet (main controller) -[2.요청을 처리할 수 있는 Controller를 찾기위한 요청]-> HandlerMapper 
+		-[3.<component-scan>에 설정된 패키지를 찾아서 가져온다.]-> Controller -[4.찾아낸 Controller를 반환]-> DospatcherServlet (main controller)
+		-[5.Controller에 method호출]-> Controller -[6.View명 반환]-> DospatcherServlet (main controller) -[7.view명 전달]-> ViewResolver 
+		-[8.받은 View명에 prefix, suffix를 붙여서  jsp를 찿는다.]-> JSP -[9.찾은 jsp 반환]-> ViewResolver -[10.찾은 jsp명을 반환]
+		--> DospatcherServlet (main controller) -[11.JSP를 forward redicrect방식으로 이동]-> JSP -[12.응답]-> Web browser
+		
+
+DispatherServlet (main Controller) : 모든 요청을 받아서( 진입점 ) HandlerMapper에게 요청을 보내고, 요청을 처리할 수 있는 Controller와 method명을 얻는 일.
+HandlerMapper : 요청 받은 URL( /a, /요청명 )을 처리 할 수 있는 Controller를 찾는 일 ( component-scan )
+Controller : web에 요청을 처리하는 일. ( web 요청 하나는 method 하나가 처리한다. )
+	- web parameter 처리, 관계유지, scope객체 값 설정, 이동방식 설정, service 사용
+ViewResolver : Controller method에서 반환되는 View 명을 받아서 prefix와 suffix르 붙여서 JSP가 존재하는 지 추적하는 일
+			  InternalResourceViewResolver : JSP 추적
+			  ThymeleafViewResolver : HTML 추적  
+		
+	
+Sorce code 를 개발 : package 선언, Controller, Service, DAO
+	- class들 Spring Application에 Component-Scan한다.
+static folder - 확장자가 .html인 파일 생성 ( 정적 파일 ) - css, imgage 파일
+templates - thymeleaf를 사용하는 .html인 파일 생성 ( 동적파일 )
+application.properties - .properties, .yaml 프로젝트의 설정 정보
+	- 개발용 : application-dev.properties
+	- 운영용 : application-prod.properties
+webapp > WEB-INF > views : 안에 jsp 작성.
+
+배포시 servlet/JSP를 실행하려면 servletInitializer와 SpringMvcApplication이 병합이 되어야 한다.
+	- 개발은 되나 배포 후 실행되지 않는 문제.
+
+내장 tomcat 10 사용
+JSTL : boot 3.0 이상
+		- Tomcat 10.x이 포함되어 동작 ( jakarta 패키지 사용 )
+	   boot 3.0 이하
+	   	- Tomcat 9.x이 포함되어 동작 ( java 패키지를 사용 )
+
+개발 설정 : application.properties에서 한다.
+	- 개발, 운영, 테스트 를 다양한 환경으로 분리하여 사용할 수 있다.
+1. 개발과 실행에 사용할 properties를 설정.
+	- spring.application.name=spring_mvc
+	- spring.profiles.active=dev || prod
+		- dev(개발용) 또는 prod(운영용)를 읽어서 실행하게 된다.
+2. InternalResourceViewResolver 객체에서 JSP를 찾기위해 Controller의 method가 반환하는 
+	JSP명 앞( prefix )과 뒤 ( suffix )에 붙이게되는 이름을 설정.
+
+Controller 작성법
+	- web의 요청( URL )을 처리하는 method들을 가진 class
+	- class의 이름은 요청( 처리해야할 업무들 )을 묶을수 있는 이름으로 설정하는 것이 좋다.
+	- web parameter 처리, 관계유지 객체를 사용, scope 객체 사용, view페이지명을 설정, 이동방식 설정 ( 기본 forward ), Service class를 사용.
+	- web 요청은 Controller의 method 하나로 처리된다.
+	작성법 )
+	1. class위에 @Controller annotation을 선언. ( Handler Mapper가 Component-scan을 수행 )
+	@Controller
+	public class controller명{
+		2. method위에 URL을 처리할 수 있도록 annotation을 설정.
+		@RequestMapping( value="/요청 URL", method=RequestMethod.요청방식 )
+		public String method( 매개변수,,,){
+		//매개변수 : web parameter를 받기위해서 정의( HttpServletRequest, 단일형, DTO )
+		
+			retrun"응답할JSP 명"
+		}
+	}
+
+
+POJO ( Plain Old Java Object ) 지원
+	- 특정 외부 기술을 포함하지 않고, 순수하게 자바의 데이터형이나 기능만 사용하여 제작하는 class.
+	- 실행과 테스트 하기에 용이하다.( 별도의 Container가 존재하지 않아도 실행 및 테스트를 손쉽게 할 수 있다. )
+	
+web 요청 ( Controller 안에 method 호출 ) 
+	- GET 방식
+		- 직접 요청, <a> 태그 링크,  <form method="get">, location 객체
+		=> Controller method 위에 @GetMapping("/요청URI") 사용
+			@RequestMapping(value="/요청URI", method=RequestMethod.GET) // getmapping을 사용하는것이 좋다.
+	- POST 방식
+		- <form method="post">
+			=> @PostMapping("/요청URI")
+			@RequestMapping(value="/요청URI", method=RequestMethod.POST)
+			
+	- 두가지 방식을 사용할때
+		@RequestMapping(value="/요청URI", method={RequestMethod.POST, RequestMethod.GET})
+		
+주의 사항
+	- @GetMapping과 @PostMapping은 둘중 하나만 정의 할 수 있다.
+
+
+Controller에서 web parameter 받기
+	- boot 에서는 한글 처리를 하지 않아도 된다.
+	- HttpServletRequest, 단일형, ㅇ썌fh ㅈ듀 ㅔㅁㄱ믇ㅅㄷㄱfmf cjflgkf tn dlTek.
+	
+HttpServletRequest를 사용한 web parameter받기
+	- 접속자의 정보를 받기위해서 주로 사용.
+사용법 ) 
+	요청 처리metdho에서 HtppServletRequest를 선언.
+	@GetMapping("/요청 URI")
+	public String method( HttpServletRequest request ) {
+		String 변수명 = request.getPrameter("이름);
+		String[] 배열명 = request.getPrameterValues("이름);
+		request.접속자의 정보 얻기
+	
+	}
+
+Builder Pattern
+	- 값을 저장할때 어떤 값을 저장하는지 명확하게 알 수 있도록 설정하며, 
+	 값을 전달하는 과정에서 값이 변환될 수 없게 만들때 사용하는 design pattern
+	
+	- DTO의 문제점 : 어떤 값이 어떤 field에 저장되는지 알기가 어렵다(직관성읜 문제)
+		TestDTO tDTO = new TestDTO(매개변수,,,);
+		- setter를 사용시 어떤값이 어떤 필드에 들어가는지 알 수 있다.
+		- 매개변수에 동일한 데이터형이 여러개 있을때 값의 순서를 잘못하여 다른 값이 들어갈 수도 있다.
+		- 설정할 값이 많으면 생성자를 Overload해야 하는 문제가 발생 할 수 있다.
+	=> 이를 해결하기 위해서 builder pattern을 사용한다.
+		- 읽기가 쉽다.
+		- 순서를 신경쓰지 않아도 된다.
+		- 필요한 값만 넣어서 사용할 수 있다.
+		- builder pattern class를 주로 Controller에서 객체를생성하여 전달한다.
+	사용법)
+		UserData ud = UserData.builder().name("이름").age("나이").hobby("취미").build();
+		UserData ud = UserData.builder().name("이름").age("나이").build();
+		UserData ud = UserData.builder().name("이름").hobby("취미").build();
+	- static으로 method를 만든다.
+	- method는 builder객체를 반환한다. (nested class : inner class 중 class의 접근 지정자에 static)
+	- build() method는 Builder 객체 안에 저장된 instance 변수 값을 
+	 바깥 클래스(UserData)로 객체를 생성하고 값을 넣어 반환하는 일.
+		
+작성법 예시)
+	public class Member{
+		private String name;
+		private int age;
+		private String addr;
+		
+		getter();
+		
+		private Member(String name, int age){
+			this.name = name;
+			this.age = age;
+		}
+		
+		public static MemberBuilder builder(){
+			return new MemberBuilder();
+		}
+		
+		//builder class
+		public static class MemberBuilder{
+			private String name;
+			private int age;
+			private String addr;
+			
+			public MemberBuilder name(String name){
+				this.name = name;
+				return this;
+			}
+			
+			public MemberBuilder age(int age) {
+				this.age = age;
+				return this;
+			}
+
+			public MemberBuilder addr(String addr) {
+				this.addr = addr;
+				return this;
+			}
+			
+			public Member build() {
+				return new Member(name, age);
+			}
+		}
+	
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

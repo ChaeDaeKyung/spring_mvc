@@ -49,6 +49,24 @@ public class ParamController  {
 		ParamService ps = new ParamService();
 		ps.addUserData(udDTO);
 		
+		// builder pattern을 사용하면 어떤 값을 입력하는지 명확하게 알 수 있고,
+		// 객체가 생성된 후에 값을 변경 할 수 없다.
+		UserData ud = UserData.builder()
+				.name(name)
+				.age(Integer.parseInt(age))
+				.hobby(hobby)
+						.build();
+		
+		//@builder
+		UserData2 ud2 = UserData2.builder()
+				.name("이름이다")
+				.age(20)
+				.hobby(hobby)
+				.build();
+		
+		ps.addUserData(ud);
+		ps.addUserData(ud2);
+		
 		return "day0728/paramResult";
 	}
 	

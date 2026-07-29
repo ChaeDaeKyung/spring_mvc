@@ -7,14 +7,16 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import jakarta.servlet.http.HttpServletRequest;
 
+@RequestMapping("/user")//상위 경로 설정(domain)
 @Controller
 public class ParamController {
 
-	@GetMapping("user/form")
+	@GetMapping("/form")
 	public String paramForm() {
 		return "day0728/form";
 	}
@@ -23,8 +25,9 @@ public class ParamController {
 	 * HttpServletRequest를 사용하여 web parameter 값 받기
 	 * @return
 	 */
-	@PostMapping("user/paramTest")
+	@PostMapping("/paramTest")
 	public String useRequest(HttpServletRequest request, Model model) {
+		System.out.println("=============================="+model);
 		String name=request.getParameter("name");
 		String age=request.getParameter("age");
 		String[] hobby=request.getParameterValues("hobby");
@@ -77,7 +80,7 @@ public class ParamController {
 	 * 주의 : HTML Form Control의 name 속성과 method parameter 명이 반드시 같아야한다.
 	 * @return
 	 */
-	@PostMapping("user/paramTest2")
+	@PostMapping("/paramTest2")
 	//매개변수가 기본형 형인 경우 값이 입력되지 않으면 error가 발생한다. 
 	//@RequestParam(defaultValue = "0")을 사용하면 error가 발생하지 않는다.
 	public String primitiveType(String name,
@@ -99,7 +102,7 @@ public class ParamController {
 	 * @param model
 	 * @return
 	 */
-	@PostMapping("user/paramTest3")
+	@PostMapping("/paramTest3")
 	public String useDTO(  UserDataDTO udDTO,Model model) {
 		
 		System.out.println(udDTO);
